@@ -5,7 +5,7 @@ CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
 SOURCES = src/main.cpp src/lexer.cpp src/evaluator.cpp
 HEADERS = src/lexer.hpp src/evaluator.hpp src/syntax.hpp
 
-.PHONY: all clean
+.PHONY: all test clean
 all: build/configc
 
 build:
@@ -22,6 +22,9 @@ build/parser.o: build/parser.cpp build/parser.hpp src/syntax.hpp src/lexer.hpp
 
 build/configc: build/parser.o $(SOURCES) $(HEADERS)
 	$(CXX) $(CPPFLAGS) -Isrc -Ibuild $(CXXFLAGS) -std=c++17 $(SOURCES) $< $(LDFLAGS) -o $@
+
+test: build/configc
+	sh tests/run.sh $<
 
 clean:
 	rm -rf build
